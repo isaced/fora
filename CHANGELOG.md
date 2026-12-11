@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/isaced/fora/compare/fora-cli-v0.3.2...fora-cli-v0.3.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **html:** preserve image and link destinations in plain text ([#24](https://github.com/isaced/fora/issues/24)) ([a42d0bf](https://github.com/isaced/fora/commit/a42d0bf1e9f7f48f41a8bcb33fccdc3d7450b28a))
+
 ## [0.3.2](https://github.com/isaced/fora/compare/fora-cli-v0.3.1...fora-cli-v0.3.2) (2026-11-26)
 
 
