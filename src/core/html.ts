@@ -84,7 +84,10 @@ function isPreservableDestination(url: string): boolean {
 }
 
 function imageSource(attrs: string): string {
-  const srcsetFirst = attrValue(attrs, "srcset").split(",")[0]?.trim().split(/\s+/)[0] ?? "";
+  // Per the srcset grammar the URL runs to the next whitespace; commas are
+  // entry separators after descriptors (or trailing separator commas when
+  // there are no descriptors), and URLs themselves may contain commas.
+  const srcsetFirst = attrValue(attrs, "srcset").split(/\s+/)[0]?.replace(/,+$/, "") ?? "";
   return attrValue(attrs, "src") || attrValue(attrs, "data-src") || srcsetFirst;
 }
 
@@ -135,8 +138,12 @@ export function htmlToText(html: string | null | undefined): string {
   text = text.replace(/<!--[\s\S]*?-->/g, "");
   text = text.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
 
+  // Pick a stash marker that does not already occur as <mark><digits><mark>
+  // in the source, so literal lookalikes in the input survive the restore.
+  let tokenMark = "\u0000";
+  while (new RegExp(`${tokenMark}\\d+${tokenMark}`).test(text)) tokenMark += "\u0000";
   const stash: string[] = [];
-  const keep = (rendered: string): string => `\u0000${stash.push(rendered) - 1}\u0000`;
+  const keep = (rendered: string): string => `${tokenMark}${stash.push(rendered) - 1}${tokenMark}`;
 
   // Anchors first: a linked image must collapse to a single placeholder.
   const anchorRe = new RegExp(String.raw`<a\b(${TAG_ATTRS})>([\s\S]*?)</a\s*>`, "gi");
@@ -173,7 +180,9 @@ export function htmlToText(html: string | null | undefined): string {
   text = text.replace(/ *\n */g, "\n");
   text = text.replace(/\n{3,}/g, "\n\n");
 
-  text = text.replace(/\u0000(\d+)\u0000/g, (_match, index: string) => stash[Number(index)] ?? "");
+  text = text.replace(new RegExp(`${tokenMark}(\\d+)${tokenMark}`, "g"), (_match, index: string) =>
+    stash[Number(index)] ?? "",
+  );
 
   return text.trim();
 }

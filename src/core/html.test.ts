@@ -190,6 +190,23 @@ describe("htmlToText", () => {
       htmlToText(`<a href="javascript:alert(1)"><img src="https://x.example.com/thumb.jpg" alt="pic"></a>`),
     ).toBe("[image: pic] (https://x.example.com/thumb.jpg)");
   });
+
+  it("keeps commas inside a srcset URL", () => {
+    expect(
+      htmlToText(
+        `<img srcset="https://res.example.com/w_100,h_100/a.jpg 100w, https://res.example.com/w_200,h_200/b.jpg 200w" alt="cloudinary">`,
+      ),
+    ).toBe("[image: cloudinary] (https://res.example.com/w_100,h_100/a.jpg)");
+    // Without descriptors the first candidate ends with the separator comma.
+    expect(htmlToText(`<img srcset="https://x.example.com/a.jpg, https://x.example.com/b.jpg" alt="plain">`)).toBe(
+      "[image: plain] (https://x.example.com/a.jpg)",
+    );
+  });
+
+  it("preserves literal NUL-delimited digits in the source text", () => {
+    expect(htmlToText(`<p>a \u00000\u0000 b</p>`)).toBe("a \u00000\u0000 b");
+    expect(htmlToText(`<p>x \u000012\u0000 y</p>`)).toBe("x \u000012\u0000 y");
+  });
 });
 
 describe("excerptOf", () => {
