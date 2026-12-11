@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/isaced/fora/compare/fora-cli-v0.3.3...fora-cli-v0.4.0) (2026-12-11)
+
+
+### Features
+
+* **skills:** add fora-pr and fora-release project skills ([#26](https://github.com/isaced/fora/issues/26)) ([d6bc3ae](https://github.com/isaced/fora/commit/d6bc3aed8ffdc7098d7e80464731b8e45c01ff92))
+
 ## [0.3.3](https://github.com/isaced/fora/compare/fora-cli-v0.3.2...fora-cli-v0.3.3) (2026-12-11)
 
 
