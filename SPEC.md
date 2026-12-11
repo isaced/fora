@@ -169,8 +169,8 @@ Rules for adapters:
 - Unsupported operation ⇒ return `ErrUnsupported` (the CLI renders
   "not supported by <engine>" and exits non-zero), never fake data.
 - All timestamps normalised to UTC RFC 3339. All HTML converted to plain text
-  for `content_text`/`excerpt` (strip tags, decode entities, collapse
-  whitespace).
+  for `content_text`/`excerpt` (strip tags while preserving link/image
+  destinations inline, decode entities, collapse whitespace).
 - Built-in adapters live **in-tree**, one directory per engine, registered in
   one central list in `src/core`.
 - **External adapters (the reason this project is TypeScript):** the core
