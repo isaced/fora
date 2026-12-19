@@ -161,8 +161,10 @@ build step. Scaffold one with:
 fora create-adapter myforum
 ```
 
-External adapters run with your user privileges, exactly like shell or editor
-plugins: only install adapters you trust.
+External adapters work with both the npm package and the standalone release
+binaries (built with `--aot-allow-code-from-disk`). They run with your user
+privileges, exactly like shell or editor plugins: only install adapters you
+trust.
 
 ## Checklist
 

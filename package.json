@@ -20,7 +20,7 @@
     "test": "bun test",
     "test:coverage": "bun test --coverage",
     "typecheck": "tsc --noEmit",
-    "build": "bun build ./src/cli.ts --compile --outfile dist/fora",
+    "build": "bun build ./src/cli.ts --compile --aot --aot-allow-code-from-disk --outfile dist/fora",
     "build:js": "bun build ./src/cli.ts --target bun --outdir dist"
   },
   "keywords": [
