@@ -24,5 +24,7 @@ jobs:
       - name: Test (offline, fixtures only)
         run: bun test
 
-      - name: Smoke build single-file binary
-        run: bun build ./src/cli.ts --compile --outfile dist/fora && ./dist/fora engines list
+      - name: Smoke test AOT binary
+        run: |
+          bun build ./src/cli.ts --compile --minify --sourcemap --aot --aot-allow-code-from-disk --outfile dist/fora
+          bun run scripts/smoke-binary.ts dist/fora

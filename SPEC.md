@@ -10,15 +10,18 @@
 > `fora` package name is taken by an unrelated framework). Repo:
 > `github.com/isaced/fora`.
 > License: **MIT** (decided by Ma, 2026-11-26).
-> Language: **TypeScript on Bun**. Distributed two ways: an npm package
-> (`bunx fora-cli` / `npm i -g fora-cli`, requiring Bun) and single-file
-> binaries built with `bun build --compile` and attached to GitHub Releases
-> for macOS, Linux (glibc/musl) and Windows. `install.sh` selects the right
-> asset, verifies SHA256 and an optional GitHub attestation, and installs to
-> `$FORA_INSTALL_DIR` (default `~/.fora/bin`). Release binaries carry GitHub
-> artifact attestations and SHA256 checksums. Bun APIs (`Bun.file`, `bun:sqlite`, …) may be
-> used anywhere they are the better tool — the project targets Bun as its
-> runtime, full stop; Node portability is not a goal.
+> Language: **TypeScript on Bun**. Distributed **binary-first**: standalone
+> executables built with `bun build --compile --aot --aot-allow-code-from-disk`
+> and attached to GitHub Releases for macOS, Linux (glibc/musl) and Windows are
+> the recommended install path. An npm package (`bunx fora-cli` /
+> `npm i -g fora-cli`, requiring Bun) remains as a secondary channel for Bun
+> users, development, and external-adapter/plugin workflows. `install.sh`
+> selects the right asset, verifies SHA256 and an optional GitHub attestation,
+> and installs to `$FORA_INSTALL_DIR` (default `~/.fora/bin`). Release binaries
+> carry GitHub artifact attestations and SHA256 checksums. Bun APIs
+> (`Bun.file`, `bun:sqlite`, …) may be used anywhere they are the better
+> tool — the project targets Bun as its runtime, full stop; Node portability is
+> not a goal.
 
 ## 1. What this is
 
@@ -563,8 +566,9 @@ which may then apply its own endpoint fallback (e.g. §7.1a).
   for each capability it claims.
 - Golden-file tests for the human table renderer and `--json` shape.
 - Type check: `tsc --noEmit` clean.
-- CI: GitHub Actions — install Bun, `bun test`, `tsc --noEmit`, and a
-  `bun build --compile` smoke build on push/PR.
+- CI: GitHub Actions — install Bun, `bun test`, `tsc --noEmit`, and an AOT
+  binary smoke test (local mock `hot` plus external-adapter loading) on
+  push/PR.
 
 ## 11. Milestones
 

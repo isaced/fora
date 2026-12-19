@@ -108,16 +108,7 @@ which capabilities were lost.
 
 ## Install
 
-The npm package requires [Bun](https://bun.sh) 1.1+ at runtime:
-
-```sh
-bunx fora-cli hot
-npm install -g fora-cli    # note: fora-cli, not fora
-```
-
-Note: the unscoped `fora` package on npm is an unrelated legacy framework.
-
-For a standalone binary with no Bun runtime:
+The recommended way is the standalone binary — no Bun runtime required:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/isaced/fora/main/install.sh | sh
@@ -129,11 +120,28 @@ The script detects your OS/arch, downloads the matching release asset and
 install directory with environment variables:
 
 ```sh
-FORA_VERSION=fora-cli-v0.3.0 sh install.sh
+FORA_VERSION=fora-cli-v0.3.3 sh install.sh
 FORA_INSTALL_DIR=~/.local/bin sh install.sh --no-modify-path
 ```
 
-To build a binary locally:
+Prebuilt binaries for macOS (arm64/x64), Linux (glibc and musl, arm64/x64) and
+Windows (x64) are attached to every [GitHub Release](https://github.com/isaced/fora/releases)
+with `.sha256` checksums and build attestations. You can also download an asset
+manually, verify its checksum, and put it on your `PATH`.
+
+### npm (secondary)
+
+npm remains available for Bun users, development, and external-adapter/plugin
+workflows. It requires [Bun](https://bun.sh) 1.1+ at runtime:
+
+```sh
+bunx fora-cli hot
+npm install -g fora-cli    # note: fora-cli, not fora
+```
+
+Note: the unscoped `fora` package on npm is an unrelated legacy framework.
+
+To build a binary locally (native platform, ahead-of-time compiled):
 
 ```sh
 bun run build        # -> dist/fora
@@ -264,7 +272,7 @@ Agent-facing guarantees:
 bun install
 bun test               # fully offline: adapters run on recorded fixtures
 bunx tsc --noEmit      # type check
-bun run build          # single-file binary
+bun run build          # standalone AOT binary for this platform
 ```
 
 See [`docs/writing-an-adapter.md`](docs/writing-an-adapter.md) to add an engine.
